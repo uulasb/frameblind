@@ -1,0 +1,62 @@
+{
+  "name": "frameblind",
+  "version": "0.1.0",
+  "description": "See what your video model never saw. An open-source, local-first visual debugger for frame sampling in video-language models.",
+  "keywords": [
+    "video-language-models",
+    "vision-language-models",
+    "frame-sampling",
+    "multimodal",
+    "video-understanding",
+    "visualization",
+    "debugging"
+  ],
+  "homepage": "https://github.com/uulasb/frameblind#readme",
+  "bugs": {
+    "url": "https://github.com/uulasb/frameblind/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uulasb/frameblind.git"
+  },
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test --project=chromium",
+    "test:e2e:all": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "fixture": "bash scripts/make-fixture.sh",
+    "notices": "node scripts/third-party-notices.mjs",
+    "notices:check": "node scripts/third-party-notices.mjs --check"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  }
+}

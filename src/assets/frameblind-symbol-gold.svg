@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="428" viewBox="0 0 1320 855" role="img" aria-label="Frameblind eye mark">
+  <defs>
+  <linearGradient id="upper" x1="0%" y1="0%" x2="100%" y2="76%" objectBoundingBox="true">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.72" stop-color="#FFFBEF"/>
+    <stop offset="1" stop-color="#FFC21A"/>
+  </linearGradient>
+  <linearGradient id="lower" x1="18%" y1="6%" x2="75%" y2="100%" objectBoundingBox="true">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.45" stop-color="#FFF9E8"/>
+    <stop offset="0.78" stop-color="#FFD65C"/>
+    <stop offset="1" stop-color="#E5A800"/>
+  </linearGradient>
+</defs>
+  <path d="M 32 520
+C 146 286 379 103 615 44
+C 873 -24 1126 84 1284 355
+C 1228 303 1149 266 1055 248
+L 1055 352 Q 1055 365 1042 365
+L 927 365 Q 914 365 914 352
+L 914 225
+C 702 183 466 288 32 520 Z" fill="url(#upper)"/>
+<path d="M 218 547
+C 290 591 373 633 428 641
+C 414 548 450 453 525 409
+C 500 549 578 651 718 665
+C 904 680 1114 562 1285 431
+C 1174 690 1023 799 816 820
+C 586 843 382 751 218 547 Z" fill="url(#lower)"/>
+<rect x="742" y="371" width="153" height="152" rx="11" fill="#FFFFFF"/>
+</svg>

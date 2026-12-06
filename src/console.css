@@ -1,0 +1,518 @@
+/* The Console layout: footage and Findings above a full-width timeline with a lane gutter. */
+
+/* The footage keeps its share and the timeline scrolls inside itself. */
+@media (min-width: 1024px) {
+  .console section[aria-label='Timeline'] {
+    flex-shrink: 1;
+    min-height: 150px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .console .console-stage,
+  .console .console-top {
+    min-height: 38%;
+  }
+  .console .console-top .console-stage {
+    min-height: 0;
+  }
+}
+/* Narrow: the footage holds to the top while lanes and findings scroll under it. */
+@media (max-width: 1023px) {
+  .console .console-stage {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .console .stage-box {
+    height: min(46vw, 34vh);
+  }
+}
+
+.console .console-side {
+  width: 340px;
+}
+@media (min-width: 1024px) {
+  .console .tl-size {
+    margin-left: var(--gut);
+  }
+  /* Each lane is one row: its name, controls and verdict in the gutter, its film beside them. */
+  .console [data-testid^='lane-'] {
+    display: grid;
+    grid-template-columns: var(--gut) minmax(0, 1fr);
+    align-items: start;
+    margin-left: calc(-1 * var(--gut));
+    padding-top: 6px;
+    border-top: 1px solid rgb(255 255 255 / 0.05);
+  }
+  .console [data-testid^='lane-'] > div:first-child {
+    padding-right: 14px;
+    row-gap: 0;
+    align-content: flex-start;
+  }
+  .console [data-testid^='lane-'] > div:first-child > :last-child {
+    margin-left: 0;
+    width: 100%;
+    font-size: var(--text-cap);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  .console .tl-size > section:not([data-testid^='lane-']) > div:first-child {
+    margin-left: calc(-1 * var(--gut));
+  }
+  .console .console-top {
+    min-height: 46%;
+  }
+}
+/* The overview and ruler stay put while the lanes scroll under them. */
+@media (min-width: 1024px) {
+  .console .tl-nav {
+    position: sticky;
+    top: 0;
+    z-index: 56;
+    margin: -8px -16px 0;
+    padding: 8px 16px 4px;
+    background: var(--color-panel);
+  }
+  .console .tl-ruler {
+    position: sticky;
+    top: 40px;
+    z-index: 55;
+    background: var(--color-panel);
+    box-shadow: 0 0 0 4px var(--color-panel);
+  }
+  .console section[aria-label='Timeline'] > div {
+    padding-top: 0;
+  }
+}
+
+/* Foldable lanes, a visible budget, resizable panels. */
+.console {
+  --gut: 256px;
+}
+.lane-fold-mark {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 150ms ease-out;
+}
+[aria-expanded='false'] > .lane-fold-mark {
+  transform: translateX(-2px) rotate(-45deg);
+}
+.lane-brief {
+  display: none;
+}
+.workbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.workbar-label {
+  margin-right: 4px;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+.change-mark {
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--color-muted) 0 2px, transparent 2px 4px);
+}
+.side-toggle,
+.stage-split {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .console .workbar {
+    width: calc(var(--gut) - 28px);
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  .console section[aria-label='Timeline'] {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .console .console-top {
+    min-height: 0;
+  }
+  .console .console-side {
+    width: 328px;
+  }
+
+  /* The handle between the footage and the timeline. */
+  .console .stage-split {
+    display: block;
+    position: relative;
+    height: 10px;
+    margin: -10px 0;
+    flex-shrink: 0;
+    cursor: row-resize;
+    touch-action: none;
+    z-index: 30;
+  }
+  .console .stage-split::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 3px;
+    width: 44px;
+    height: 4px;
+    margin-left: -22px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.16);
+    transition:
+      background 150ms ease-out,
+      width 150ms ease-out,
+      margin 150ms ease-out;
+  }
+  .console .stage-split:hover::after,
+  .console .stage-split:focus-visible::after {
+    width: 72px;
+    margin-left: -36px;
+    background: rgb(255 255 255 / 0.5);
+  }
+
+  /* Findings fold to a strip at the footage's edge. */
+  .console .side-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 12px;
+    margin: 0 -9px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    color: var(--color-faint);
+    z-index: 5;
+  }
+  .console .side-toggle:hover {
+    color: var(--color-fg);
+    background: rgb(255 255 255 / 0.06);
+  }
+  .console .side-toggle[aria-expanded='false'] {
+    width: 34px;
+    margin: 0;
+    border-radius: 16px;
+    color: var(--color-muted);
+    background: var(--color-panel);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
+  .side-mark {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+  }
+  [aria-expanded='false'] > .side-mark {
+    transform: rotate(135deg);
+  }
+  .side-label {
+    writing-mode: vertical-rl;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* Lane gutter: name row, then settings, then the verdict. */
+  .console [data-testid^='lane-'] {
+    padding: 6px 0;
+    margin-top: 0;
+  }
+  .console [data-testid^='lane-'] > div:first-child {
+    column-gap: 6px;
+    row-gap: 4px;
+    margin-right: 12px;
+    padding: 2px 8px 6px 4px;
+    border-radius: 12px;
+    min-height: 0;
+  }
+  .console [data-testid^='lane-'][data-active='true'] > div:first-child {
+    background: rgb(255 255 255 / 0.035);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
+  .console [data-testid^='lane-'] > div:first-child > * {
+    order: 3;
+  }
+  .console [data-testid^='lane-'] > div:first-child > .lane-fold {
+    order: 0;
+    color: var(--color-muted);
+  }
+  .console [data-testid^='lane-'] > div:first-child > [aria-pressed] {
+    order: 1;
+    margin-left: -4px;
+    margin-right: auto;
+    font-size: var(--text-ui);
+  }
+  .console [data-testid^='remove-lane-'] {
+    order: 2 !important;
+    margin-left: 0;
+  }
+  /* Settings sit on their own indented row, in quieter type than the lane's name. */
+  .console
+    [data-testid^='lane-']
+    > div:first-child
+    > :not(.lane-fold):not([aria-pressed]):not([data-testid^='remove-lane-']) {
+    flex-basis: 100%;
+    padding-left: 26px;
+    font-size: var(--text-cap);
+  }
+  .console [data-testid^='lane-'] > div:first-child > [role='status'] {
+    order: 4;
+    display: block;
+    width: auto;
+    margin-top: 2px;
+    padding-top: 6px;
+    white-space: normal;
+    overflow: visible;
+    text-align: left;
+    line-height: 1.35;
+    border-top: 1px solid rgb(255 255 255 / 0.05);
+    margin-left: 26px;
+    padding-left: 0 !important;
+    flex-basis: calc(100% - 26px) !important;
+  }
+  .console [role='status'][data-testid^='coverage-'] > * {
+    display: block;
+  }
+  .console [role='status'][data-testid^='coverage-'] > .font-medium {
+    font-size: var(--text-ui);
+  }
+  .console [role='status'][data-testid^='coverage-'] > .font-medium::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 999px;
+    background: var(--color-muted);
+    vertical-align: 1px;
+  }
+  .console [role='status'][data-covered='false'] > .font-medium::before {
+    background: var(--color-event);
+  }
+  .console [role='status'][data-testid^='coverage-'] > .lane-brief {
+    display: none;
+  }
+
+  /* Folded: one line, the short verdict beside the name, ticks only. */
+  .console [data-testid^='lane-'][data-open='false'] {
+    align-items: center;
+    padding: 3px 0;
+  }
+  .console [data-testid^='lane-'][data-open='false'] > div:first-child {
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+  .console
+    [data-testid^='lane-'][data-open='false']
+    > div:first-child
+    > :not(.lane-fold):not([aria-pressed]):not([data-testid^='remove-lane-']):not([role='status']) {
+    display: none;
+  }
+  .console [data-testid^='lane-'][data-open='false'] [role='status'] {
+    order: 1;
+    flex: 0 1 auto !important;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  .console [data-testid^='lane-'][data-open='false'] [role='status'] > * {
+    display: none;
+  }
+  .console [data-testid^='lane-'][data-open='false'] [role='status'] > .lane-brief,
+  .console [data-testid^='lane-'][data-open='false'] [role='status'] > .lane-keep {
+    display: block;
+    color: var(--color-muted);
+  }
+  .console
+    [data-testid^='lane-'][data-open='false']
+    [role='status'][data-covered='false']
+    > .lane-brief {
+    color: var(--color-event);
+  }
+
+  /* Events and Picture change keep their title in the gutter and their controls over the film. */
+  .console .tl-size > section:not([data-testid^='lane-']) {
+    padding-top: 8px;
+    margin-top: 6px;
+    border-top: 1px solid rgb(255 255 255 / 0.05);
+  }
+  .console .tl-size > section:not([data-testid^='lane-']) > div:first-child {
+    position: relative;
+    padding-left: var(--gut);
+  }
+  .console .tl-size > section:not([data-testid^='lane-']) > div:first-child > h2 {
+    position: absolute;
+    left: 6px;
+    top: 4px;
+  }
+  .console [data-testid='mark-event'] {
+    position: absolute;
+    left: 92px;
+    top: 2px;
+  }
+}
+
+/* Refined Console: the transport is never clipped; held frames give way first. */
+.console .stage-root:not([data-controls='beside']) .stage-bar {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.console .stage-root:not([data-controls='beside']) .stage-held {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.console .stage-held > * {
+  flex-shrink: 0;
+}
+.console .stage-transport {
+  grid-column: 2;
+  grid-row: 1;
+  white-space: nowrap;
+}
+.console .stage-root:not([data-controls='beside']) .stage-status {
+  grid-column: 3;
+  grid-row: 1;
+}
+/* Three lanes or more: the chips drop "#3 of 8" and the stream details. */
+.console .stage-held:has(> :nth-child(4)) .stage-long,
+.console .stage-bar:has(.stage-held > :nth-child(4)) .stage-status {
+  display: none;
+}
+.console .stage-root[data-controls='beside'] .stage-bar {
+  top: 0;
+  padding-top: 12px;
+}
+.console .stage-root[data-controls='beside'] .stage-held {
+  align-self: end;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.console .stage-root[data-controls='beside'] .stage-held:has(> :nth-child(4)) .held-thumb {
+  height: 34px;
+}
+.console .stage-root[data-controls='beside'] .stage-held:has(> :nth-child(4)) > button {
+  min-height: 34px;
+  padding-block: 2px;
+}
+
+/* The selected frame is a compact row, so findings get the height. */
+.console .console-side .frame-well {
+  height: 60px;
+}
+.console .well-dock {
+  padding-block: 6px;
+}
+.console .well-dock .frame-well {
+  height: 40px;
+}
+@media (min-width: 1024px) {
+  .console [data-testid^='lane-'] > div:first-child > [aria-pressed] {
+    white-space: nowrap;
+  }
+  .console [data-testid^='lane-'][data-open='false'] [role='status'] {
+    order: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+}
+
+/* Findings: one hit or miss mark per lane on every event's row. */
+.event-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 3px 0 2px;
+}
+.event-marks > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05);
+}
+.event-marks > span[data-miss='true'] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-event) 55%, transparent);
+}
+.console .console-side [data-testid='findings'] {
+  gap: 10px;
+}
+/* Four lanes or more under the picture: smaller stills in the held chips. */
+.console .stage-root:not([data-controls='beside']) .stage-held:has(> :nth-child(5)) .held-thumb {
+  height: 24px;
+}
+.console .stage-root:not([data-controls='beside']) .stage-held:has(> :nth-child(5)) > button {
+  padding-inline: 6px;
+  gap: 6px;
+}
+.console .stage-split:focus-visible {
+  outline: none;
+}
+@container stage (max-width: 960px) {
+  .console .stage-root:not([data-controls='beside']) .stage-status {
+    display: none;
+  }
+}
+
+/* Coverage across budgets stays at the foot of Findings while the event list scrolls. */
+@media (min-width: 1024px) {
+  .console .console-side .sweep-section {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-top: auto;
+    padding: 8px 20px 10px;
+    gap: 6px;
+    background: var(--color-panel);
+    box-shadow: 0 -12px 16px -12px rgb(0 0 0 / 0.6);
+  }
+  .console .console-side .sweep-section > div:first-child {
+    min-height: 20px;
+  }
+  .console .console-side .sweep-section [data-testid='sweep-event'] {
+    display: none;
+  }
+  .console .console-side .sweep-section [data-testid='sweep-note'] {
+    line-height: 1.35;
+  }
+  .console .console-side .sweep-section [role='radiogroup'] {
+    height: 12px;
+  }
+  .console .console-side [aria-label='Selected frame'] {
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .console .console-side [aria-label='Selected frame'] .btn {
+    height: 28px;
+  }
+  /* The gutter keeps the verdict's headline; the sample list is in Findings. */
+  .console [role='status'][data-testid^='coverage-'] > .font-medium ~ .num {
+    display: none;
+  }
+  .console [data-testid^='lane-'] {
+    padding: 3px 0;
+  }
+  .console [data-testid^='lane-'] > div:first-child {
+    padding-bottom: 4px;
+  }
+  .console [data-testid^='lane-'] > div:first-child > [role='status'] {
+    padding-top: 4px;
+  }
+}
+
+.console .workbar-budget {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
